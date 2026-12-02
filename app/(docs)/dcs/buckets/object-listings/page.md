@@ -7,8 +7,8 @@ metadata:
   title: Enabling Lexicographic Sorting of Object Listings
   description:
     Guide on how to enable lexicographically sorted object listings in
-    Storj by disabling object key encryption. Includes step-by-step instructions to
-    adjust settings via the Satellite Console and Uplink CLI.
+    Storj by disabling object key encryption. Includes step-by-step instructions
+    for the Satellite Console and the Uplink CLI.
 ---
 
 Storj comes with highly-secure default settings for uploading data to the network. By default, not only is the object content encrypted, but the object metadata and the object key are as well. See [](docId:KEt1PX_a8sbmwGXI4IhT_) for details on how object keys (also know as paths) are encrypted.
@@ -19,11 +19,27 @@ Encrypting the object keys comes with a shortcoming. When listing the objects of
 If your S3-compatible app requires object listings to be lexicographically sorted, you can disable the encryption for object keys.
 {% /callout %}
 
-[](docId:XKib9SzjtEXTXWvdyYWX6) determine the access to objects and how they are encrypted, including their object key. Follow these steps to create an access grant with disabled encryption for object keys and register it as S3 credentials.
+## Disable object key encryption for a new project
 
-{% callout type="info"  %}
-The following instructions cannot be executed entirely in the Satellite Console and require the final steps to be completed with the Uplink CLI (v1.76 or later).
+If your project uses [Storj Managed Encryption](docId:aitie6rohXai9uuv), you can disable object key encryption when you create the project. The project's access grants, S3 credentials, and the Satellite Console's Object Browser then use unencrypted object keys.
+
+1.  In the Satellite Console, create a new project.
+
+2.  In the Project Encryption section, select **Automatic** as the encryption method.
+
+3.  Check **Enable lexicographically ordered listings**.
+
+4.  Finish creating the project.
+
+{% callout type="warning"  %}
+Choose this setting carefully: it can only be set when the project is created. Changing the object key encryption of a project later would make its existing object keys unreadable.
 {% /callout %}
+
+## Use the Uplink CLI
+
+For projects that use Self-Managed Encryption, or that were created with encrypted object keys, create an access grant with disabled encryption for object keys and register it as S3 credentials.
+
+[](docId:XKib9SzjtEXTXWvdyYWX6) determine the access to objects and how they are encrypted, including their object key. Follow these steps to create an access grant with disabled encryption for object keys and register it as S3 credentials.
 
 1.  Log in to the Satellite Console and follow the steps to [](docId:OXSINcFRuVMBacPvswwNU).
 
@@ -49,5 +65,5 @@ Avoid using access grants or S3 credentials with different path encryption setti
 {% /callout %}
 
 {% callout type="info"  %}
-The [](docId:4oDAezF-FcfPr0WPl7knd) in the Satellite Console cannot list objects with unencrypted object keys yet. If you try to open a bucket with such objects, you'll see it empty with a message "You have objects locked with a different passphrase". Support for unencrypted object keys in the Object Browser will be added in a future release. Until then, you can use the [](docId:TC-N6QQVQg8w2cRqvEqEf) or an S3-compatible app to list such objects.
+The Satellite Console's Object Browser can list objects with unencrypted object keys when the project was created with **Enable lexicographically ordered listings**. If a bucket appears empty with the message "You have objects locked with a different passphrase", the project's passphrase or access grant uses a different path encryption setting than the objects. Use the [](docId:TC-N6QQVQg8w2cRqvEqEf) or an S3-compatible app with the setting used to upload the objects.
 {% /callout %}

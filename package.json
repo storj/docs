@@ -8,7 +8,7 @@
     "prebuild": "node scripts/fetch-image-sizes.mjs",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "prettier": "prettier --write '**/*.{ts,tsx,js,jsx,css,html}' --ignore-path .gitignore",
     "mdprettier": "prettier --write '**/*.md' --ignore-path .gitignore"
   },
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "eslint": "10.16.0",
-    "eslint-config-next": "^15.5.6",
+    "eslint-config-next": "^16.4.6",
     "prettier": "^2.8.7",
     "prettier-plugin-tailwindcss": "^0.2.6",
     "sharp": "^0.35.5"

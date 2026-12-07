@@ -32,7 +32,7 @@ If your project uses [Storj Managed Encryption](docId:aitie6rohXai9uuv), you can
 4.  Finish creating the project.
 
 {% callout type="warning"  %}
-Choose this setting carefully: it can only be set when the project is created. Changing the object key encryption of a project later would make its existing object keys unreadable.
+Choose this setting carefully: it can only be set when the project is created. Changing the object key encryption of a project later would make its existing object keys unreadable. Bucket eventing also requires unencrypted object keys, so a project created with encrypted keys cannot use it.
 {% /callout %}
 
 ## Use the Uplink CLI

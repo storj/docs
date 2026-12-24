@@ -220,12 +220,22 @@ jobs:
           rm -rf dist
           mv pr-artifact/dist dist
 
+      # Same Node version as the production deploy, so a Firebase CLI that is
+      # incompatible with it fails here rather than after merging to main.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: Deploy to the preview channel
         id: deploy
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_STORJ_MARKETING }}'
           projectId: storj-marketing
+          # Pinned so a new CLI major cannot break deploys unannounced. Keep in
+          # sync with firebase-hosting-merge.yml, and check the Node
+          # version it requires against `node-version` when bumping.
+          firebaseToolsVersion: 16.0.1
           # An explicit, stable channel per pull request, so a re-run replaces
           # the same preview rather than creating a new one.
           channelId: pr-${{ steps.pr.outputs.number }}

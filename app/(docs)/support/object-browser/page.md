@@ -41,7 +41,7 @@ When you click the **Continue** button, you will be placed into the **Objects** 
 ## Upload files and folders
 
 {% callout type="warning"  %}
-**The web browser is best for uploads up to 5GB. **
+**The web browser is best for uploads up to 5GB.**
 
 For files over 5GB, we recommend using [Object Mount](https://www.storj.io/object-mount).
 {% /callout %}

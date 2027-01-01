@@ -19,9 +19,11 @@ metadata:
 ## Connect to Storj
 
 1. Open AeroFTP and select **Add Service**. Under **S3 / Object Storage**, search for **Storj** and select it.
+![](https://link.us1.storjshare.io/raw/jua7rls6hkx5556qfcmhrqed2tfa/docs/images/AeroFTP/aeroftp-storj-1-add-service.png)
 2. In **Quick Connect**, paste your access key into **Access Key ID** and your secret key into **Secret Access Key**.
 3. Under **Satellite Gateway**, select the gateway that matches your S3 endpoint. For example, choose **US1: North America** for `https://gateway.storjshare.io`.
 4. Enter your **Bucket Name** and give the connection a **Profile name**.
+![](https://link.us1.storjshare.io/raw/jua7rls6hkx5556qfcmhrqed2tfa/docs/images/AeroFTP/aeroftp-storj-2-quick-connect.png)
 5. Click **Save**, then connect to the saved profile from **My Servers**.
 
 ## Transfer and sync files

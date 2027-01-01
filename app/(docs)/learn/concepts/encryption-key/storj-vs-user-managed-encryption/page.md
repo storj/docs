@@ -26,7 +26,7 @@ This page explains the differences between these options to help users determine
 * Encrypts objects using a passphrase stored (encrypted) in the satellite's database.
 * Users are not prompted for passphrases in the browser.
 * Applies at the project level, ensuring seamless access for all project members.
-* No path encryption and objects are listed in lexicographical order.
+* On Storj's satellites, object keys are not encrypted by default, so objects are listed in lexicographical order. You can choose to encrypt object keys when the project is created; the choice can't be changed later.
 
 ## Self-Managed Encryption
 
@@ -45,3 +45,5 @@ When creating a new project, you will be presented with two options for managing
 * Self-Managed: You are responsible for securely managing your own data encryption passphrase.
 
 This selection is **final** for the project and cannot be changed later.
+
+With Automatic (Storj-managed encryption), you can also choose whether object keys are encrypted. On Storj's satellites, object key encryption is disabled by default, which gives lexicographically ordered object listings; enabling it is a creation-time choice that is final as well. See [](docId:sSBwV86liLJ--jeWCN1DB) for details.

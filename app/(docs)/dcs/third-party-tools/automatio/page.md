@@ -25,7 +25,13 @@ Follow [](docId:_xWsamBjOsZYyu9xtQCm5#create-s3-credentials) with these choices:
 
 1. Choose **S3 Credentials** as the access type, then **Advanced**.
 2. Allow **Read**, **Write**, **List** and **Delete**. Leave out **Write** and **Delete** if the agent should only read. Object lock and bucket notification permissions are not needed.
+
+   ![The Access Permissions step in the Storj console with Read, Write, List and Delete selected](https://link.us1.storjshare.io/raw/jua7rls6hkx5556qfcmhrqed2tfa/docs/images/automatio/automatio-storj-1-permissions.png)
+
 3. Choose **Select Buckets** and pick the one bucket the agent should use.
+
+   ![The Bucket Restrictions step in the Storj console with one bucket selected](https://link.us1.storjshare.io/raw/jua7rls6hkx5556qfcmhrqed2tfa/docs/images/automatio/automatio-storj-2-select-bucket.png)
+
 4. Set an expiration date if you need the access only for a while.
 
 Copy the **Access Key** and the **Secret Key**. They are shown only once.
@@ -51,7 +57,12 @@ Don't paste the keys into the chat, because everything in a chat is saved.
 
 2. The agent creates a project and asks for the two keys. In the project panel, open **Project** and then **Environment variables**.
 3. Select `STORJ_ACCESS_KEY` and `STORJ_SECRET_KEY`, click **Save**, then **Restart now**.
+
+   ![The Environment variables tab of an Automatio project with the two Storj keys selected and the other saved keys covered](https://link.us1.storjshare.io/raw/jua7rls6hkx5556qfcmhrqed2tfa/docs/images/automatio/automatio-storj-3-environment-variables.png)
+
 4. Write `go on` in the chat. The agent uploads the file, lists the bucket and shows the text it read back.
+
+   ![The agent's answer in Automatio: the file was uploaded, listed in the bucket and read back](https://link.us1.storjshare.io/raw/jua7rls6hkx5556qfcmhrqed2tfa/docs/images/automatio/automatio-storj-4-result.png)
 
 Open the bucket in the Storj console to see the file. For the next task with this bucket, stay in the same chat.
 
